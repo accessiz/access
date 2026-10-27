@@ -4,6 +4,7 @@ import React from 'react';
 import { Model } from '@/lib/types';
 import { SmartCroppedImage } from '@/components/atoms/SmartCroppedImage';
 import { toCorsUrl } from '@/lib/utils';
+import { COMPCARD_FONT_FAMILY, COMPCARD_FONT_EMBED_CSS } from '@/lib/fonts/inter-compcard';
 
 // Dimensiones exactas de la ficha técnica (11 x 8.5 pulgadas a 300 DPI)
 const PAGE_WIDTH = 3300;
@@ -27,10 +28,10 @@ export function CompCardPrintTemplate({ model, containerId }: Props) {
         if (value === null || value === undefined || value === '') return null;
         return (
             <div style={{ display: 'contents' }}>
-                <div style={{ fontFamily: 'Inter, sans-serif', fontWeight: 400, fontSize: '36px', lineHeight: '160%', textTransform: 'uppercase' }}>
+                <div style={{ fontFamily: COMPCARD_FONT_FAMILY, fontWeight: 400, fontSize: '36px', lineHeight: '160%', textTransform: 'uppercase' }}>
                     {label}
                 </div>
-                <div style={{ fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: '36px', lineHeight: '160%', textTransform: 'uppercase' }}>
+                <div style={{ fontFamily: COMPCARD_FONT_FAMILY, fontWeight: 700, fontSize: '36px', lineHeight: '160%', textTransform: 'uppercase' }}>
                     {value}
                 </div>
             </div>
@@ -49,10 +50,11 @@ export function CompCardPrintTemplate({ model, containerId }: Props) {
                 flexDirection: 'row',
                 boxSizing: 'border-box',
                 color: 'rgb(20, 20, 20)', // --foreground (modo claro)
-                fontFamily: 'Inter, sans-serif', // Usar Inter como fuente principal
+                fontFamily: COMPCARD_FONT_FAMILY, // Usar Inter embebido como fuente principal
                 visibility: 'visible',
             }}
         >
+            <style dangerouslySetInnerHTML={{ __html: COMPCARD_FONT_EMBED_CSS }} />
 
             {/* --- COLUMNA 1 (IZQUIERDA - PORTADA) --- */}
             <div
@@ -92,7 +94,7 @@ export function CompCardPrintTemplate({ model, containerId }: Props) {
                     {/* CORRECCIÓN #2: Usar Alias en lugar de Full Name.            */}
                     {/* Se usa el operador '??' para fallback por si no tiene alias */}
                     {/* ----------------------------------------------------------- */}
-                    <div style={{ fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: '88px', textTransform: 'uppercase', lineHeight: 1, whiteSpace: 'nowrap' }}>
+                    <div style={{ fontFamily: COMPCARD_FONT_FAMILY, fontWeight: 700, fontSize: '88px', textTransform: 'uppercase', lineHeight: 1, whiteSpace: 'nowrap' }}>
                         {model.alias ?? model.full_name}
                     </div>
                 </div>
@@ -166,7 +168,7 @@ export function CompCardPrintTemplate({ model, containerId }: Props) {
 
                 {/* Footer Columna 2 */}
                 <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', height: '200px', flexShrink: 0, visibility: 'visible' }}>
-                    <div style={{ fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: '80px', textTransform: 'uppercase', textAlign: 'right', lineHeight: 1, visibility: 'visible' }}>
+                    <div style={{ fontFamily: COMPCARD_FONT_FAMILY, fontWeight: 700, fontSize: '80px', textTransform: 'uppercase', textAlign: 'right', lineHeight: 1, visibility: 'visible' }}>
                         {model.country || 'GUATEMALA'}
                     </div>
                 </div>

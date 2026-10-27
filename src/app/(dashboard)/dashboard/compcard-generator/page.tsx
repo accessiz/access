@@ -30,6 +30,7 @@ import { cn, toCorsUrl } from '@/lib/utils';
 import { toast } from 'sonner';
 import { ImageCropDialog } from '@/components/organisms/ImageCropDialog';
 import { CompCardPrintTemplate } from '@/app/(dashboard)/dashboard/models/[id]/_components/CompCardPrintTemplate';
+import { COMPCARD_FONT_EMBED_CSS } from '@/lib/fonts/inter-compcard';
 import { countries } from '@/lib/countries';
 import { genderOptions, topSizeOptions, malePantsSizeOptions, femalePantsSizeOptions } from '@/lib/options';
 import type { Model } from '@/lib/types';
@@ -268,11 +269,17 @@ export default function CompCardGeneratorPage() {
     const wrapper = document.getElementById('compcard-wrapper');
     let originalWrapperStyle: Record<string, string> | null = null;
 
+    // Asegurar que las fuentes esten listas antes de capturar
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      await document.fonts.ready;
+    }
+
     const captureOptions = {
       quality: 0.95,
       pixelRatio: 2,
       skipFonts: true,
-      fontEmbedCSS: '',
+      // Embebemos Inter en base64 para evitar que fuentes de usuario en telefonos afecten la compcard
+      fontEmbedCSS: COMPCARD_FONT_EMBED_CSS,
       style: {
         visibility: 'visible',
       },

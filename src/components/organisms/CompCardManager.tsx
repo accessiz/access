@@ -13,6 +13,7 @@ import { compressForDisplay, compressForPrint } from '@/lib/utils/image';
 import { ImageCropDialog } from './ImageCropDialog';
 import { Model } from '@/lib/types';
 import { CompCardPrintTemplate } from '@/app/(dashboard)/dashboard/models/[id]/_components/CompCardPrintTemplate';
+import { COMPCARD_FONT_EMBED_CSS } from '@/lib/fonts/inter-compcard';
 import { R2_PUBLIC_URL } from '@/lib/constants';
 import {
     DropdownMenu,
@@ -730,13 +731,18 @@ export function CompCardManager({
             // 4. Delay de estabilización final
             await new Promise(resolve => setTimeout(resolve, 800));
 
+            // 4. Delay de estabilizacion y asegurar fuentes
+            if (typeof document !== 'undefined' && document.fonts?.ready) {
+                await document.fonts.ready;
+            }
+
             const captureOptions = {
                 quality: 0.95,
                 pixelRatio: 2,
-                // FIX Firefox: skipFonts evita error "font is undefined"
+                // FIX Firefox: skipFonts evita error "font is undefined" al escanear stylesheets
                 skipFonts: true,
-                // Fix para Firefox: evita error "can't access property 'trim', e is undefined"
-                fontEmbedCSS: '',
+                // Embebemos Inter en base64 para evitar que fuentes personalizadas del sistema (ej. caricaturescas/comic en telefonos) afecten la compcard
+                fontEmbedCSS: COMPCARD_FONT_EMBED_CSS,
                 style: {
                     visibility: 'visible',
                 },
