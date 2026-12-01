@@ -299,7 +299,7 @@ async function exportClientBilling(
     filteredData.forEach((item) => {
         const subtotal = item.revenue || 0;
         const tradeValue = (item as unknown as { client_trade_revenue?: number }).client_trade_revenue || 0;
-        const taxPercent = item.tax_percentage || 12;
+        const taxPercent = item.tax_percentage ?? 12;
         const taxAmount = subtotal * (taxPercent / 100);
         const total = subtotal + taxAmount;
 

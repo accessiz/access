@@ -1189,7 +1189,7 @@ export function ProjectForm({ initialData, onCancel }: ProjectFormProps) {
                   <Input
                     readOnly
                     disabled
-                    value={`${clientCurrency} ${(((Number(form.watch('revenue')) || 0) * (1 + (Number(form.watch('tax_percentage')) || 12) / 100)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}`}
+                    value={`${clientCurrency} ${(((Number(form.watch('revenue')) || 0) * (1 + Number(form.watch('tax_percentage') ?? 12) / 100)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}`}
                     className="font-medium text-foreground bg-tertiary"
                   />
                 </div>

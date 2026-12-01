@@ -361,7 +361,7 @@ export default async function FinancesPage() {
             }
             // Si es 'mixed', mantenemos ambos valores
 
-            const taxPercent = Number(p.tax_percentage) || 12;
+            const taxPercent = Number(p.tax_percentage ?? 12);
             // Tax only applies to cash, not trade
             const taxAmount = cashSubtotal * (taxPercent / 100);
             const totalWithTax = cashSubtotal + taxAmount;
